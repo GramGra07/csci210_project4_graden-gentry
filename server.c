@@ -25,8 +25,8 @@ int main() {
 	struct message req;
 	signal(SIGPIPE,SIG_IGN);
 	signal(SIGINT,terminate);
-	server = open("/home/grade/serverFIFO",O_RDONLY);
-	dummyfd = open("/home/grade/serverFIFO",O_WRONLY);
+	server = open("serverFIFO",O_RDONLY);
+	dummyfd = open("serverFIFO",O_WRONLY);
 
 	while (1) {
 		// TODO:
@@ -40,7 +40,7 @@ int main() {
 
 		if (bytes > 0){
 			char targetPath[100];
-            snprintf(targetPath, sizeof(targetPath), "/home/grade/%s", req.target);
+            snprintf(targetPath, sizeof(targetPath), "%s", req.target);
 			target = open(targetPath, O_WRONLY);
 
 			if (target != -1){

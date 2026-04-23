@@ -37,7 +37,7 @@ void sendmsg (char *user, char *target, char *msg) {
 	strncpy(req.target, target,49);
 	strncpy(req.msg, msg, 199);
 
-	server_fd = open("/home/grade/serverFIFO", O_WRONLY);
+	server_fd = open("serverFIFO", O_WRONLY);
 
 	if (server_fd == -1){
 		perror("Failed to connect to server FIFO");
